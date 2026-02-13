@@ -1,0 +1,219 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to bottom, #111, #000);
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* Top */
+.top-bar {
+    text-align: center;
+    padding: 20px;
+    font-size: 20px;
+    color: #ff4458;
+    font-weight: bold;
+}
+
+/* Card layout */
+.card-stack {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 70vh;
+}
+
+/* Card */
+.card {
+    width: 90vw;
+    max-width: 350px;
+    height: 75vh;
+    max-height: 550px;
+    border-radius: 25px;
+    overflow: hidden;
+    position: relative;
+    background: #000;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.7);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    touch-action: none;
+    cursor: grab;
+}
+
+.card:active {
+    cursor: grabbing;
+}
+
+.card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Gradient */
+.overlay {
+    position: absolute;
+    bottom: 0;
+    height: 45%;
+    width: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+}
+
+/* Progress */
+.progress-bar {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    right: 15px;
+    height: 4px;
+    display: flex;
+    gap: 6px;
+    z-index: 5;
+}
+
+.progress-bar div {
+    flex: 1;
+    background: rgba(255,255,255,0.3);
+    border-radius: 5px;
+}
+
+/* Text */
+.card-text {
+    position: absolute;
+    bottom: 25px;
+    left: 25px;
+}
+
+/* Stamp */
+.stamp {
+    position: absolute;
+    top: 80px;
+    padding: 12px 25px;
+    font-size: 30px;
+    font-weight: bold;
+    border: 4px solid;
+    border-radius: 12px;
+    display: none;
+    z-index: 10;
+}
+
+.like-stamp {
+    left: 25px;
+    color: #2ecc71;
+    border-color: #2ecc71;
+    transform: rotate(-20deg);
+}
+
+.nope-stamp {
+    right: 25px;
+    color: #ff4d4d;
+    border-color: #ff4d4d;
+    transform: rotate(20deg);
+}
+
+/* Buttons */
+.bottom-buttons {
+    position: fixed;
+    bottom: 40px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+}
+
+.circle {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: none;
+    font-size: 26px;
+}
+
+/* ================= MEMORY SCREEN PREMIUM ================= */
+
+.match-screen,
+.memory-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, #111 0%, #000 100%);
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    overflow: hidden;
+    animation: fadeIn 0.8s ease forwards;
+}
+
+/* แสงนุ่มด้านหลัง */
+.memory-screen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(255,0,100,0.15), transparent);
+    z-index: 0;
+}
+
+/* รูปหลัก */
+.memory-screen img {
+    position: relative;
+    max-width: 85%;
+    max-height: 70vh;
+    border-radius: 20px;
+    box-shadow: 0 25px 70px rgba(0,0,0,0.8);
+    animation: floatUp 1s ease forwards;
+    z-index: 2;
+}
+
+/* ไล่เงาล่าง */
+.memory-screen::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 35%;
+    background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+    z-index: 1;
+}
+
+/* กล่องข้อความ */
+.memory-caption {
+    position: absolute;
+    bottom: 50px;
+    left: 20px;
+    right: 20px;
+    text-align: center;
+    z-index: 3;
+    animation: fadeUp 1.2s ease forwards;
+}
+
+.memory-caption h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.memory-caption p {
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes floatUp {
+    from { opacity: 0; transform: translateY(40px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}

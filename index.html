@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love App</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= TINDER SCREEN ================= -->
+<div class="tinder-screen" id="tinderScreen">
+
+    <div class="top-bar">💘 OUR STORY 💘</div>
+
+    <div class="card-stack">
+        <div class="card" id="card">
+
+            <div class="progress-bar" id="progressBar">
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+
+            <img id="cardImage" src="img1.jpg" alt="My Love">
+            <div class="overlay"></div>
+
+            <div class="card-text">
+                <h2>My Love 💖🐼</h2>
+                <p>แตะเพื่อดูต่อ ✨</p>
+            </div>
+
+            <div class="stamp like-stamp" id="likeStamp">LIKE</div>
+            <div class="stamp nope-stamp" id="nopeStamp">NOPE</div>
+        </div>
+    </div>
+
+    <div class="bottom-buttons">
+        <button class="circle nope-btn" onclick="nope()">❌</button>
+        <button class="circle like-btn" onclick="like()">❤️</button>
+    </div>
+
+</div>
+
+<!-- ================= MATCH SCREEN ================= -->
+<div class="match-screen" id="matchScreen">
+    <h2>💖 It's a Match! 💖</h2>
+    <button onclick="showMemory()">CLICK</button>
+</div>
+
+<!-- ================= MEMORY SCREEN ================= -->
+<div class="memory-screen" id="memoryScreen">
+
+    <img src="memory.jpg" alt="Memory">
+
+    <!-- คำพูดซ้อนบนรูป -->
+    <div class="memory-caption">
+        <h2>Happy Valentine's Day 💕</h2>
+        <p>คนแปลกหน้าในวันนั้น   </p>
+        <p> กลายเป็นความสบายใจของเค้าในวันนี้ </p>
+        <p> ขอบคุณที่อยู่ข้างๆเค้าเสมอ💖🐼🌾</p> 
+        
+
+        <!-- ปุ่มกลับหน้าแรก -->
+        <button onclick="goHome()" style="
+            margin-top:20px;
+            padding:10px 20px;
+            border:none;
+            border-radius:20px;
+            background:#ff4458;
+            color:white;
+            font-size:14px;
+        ">
+            กลับหน้าแรก
+        </button>
+    </div>
+
+</div>
+
+<audio id="swipeSound" src="swipe.mp3"></audio>
+<audio id="matchSound" src="match.mp3"></audio>
+<audio id="bgMusic" src="memory.mp3" loop></audio>
+
+<script src="script.js"></script>
+
+<script>
+function goHome() {
+    document.getElementById("memoryScreen").style.display = "none";
+    document.getElementById("tinderScreen").style.display = "block";
+}
+</script>
+
+</body>
+</html>
